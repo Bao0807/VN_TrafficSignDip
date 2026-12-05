@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VNTS-DIP — Nhận dạng Biển báo Giao thông Việt Nam & Giả lập Dashcam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles/tokens.css" />
+  <link rel="stylesheet" href="/static/styles/main.css" />
+</head>
+<body>
+  <!-- Top Precision Telemetry Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">VNTS-DIP Recognition Studio</h1>
+          <p class="brand-subtitle">QCVN 41:2019/BGTVT · Xử lý ảnh số (Spatial/FFT/HSV) + SignNet-SE ONNX</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Phân hệ chức năng">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="inspector">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Nhận dạng &amp; Pipeline DIP
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="dashcam">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Giả lập Camera Xe (Dashcam)
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="lab">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Stress Test &amp; Thực nghiệm
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-pill" id="engineStatusPill">
+          <span class="status-dot"></span>
+          <span id="engineStatusText">Đang kết nối Engine...</span>
+        </div>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== TAB 1: IMAGE RECOGNITION & DIP INSPECTOR ==================== -->
+    <section id="tab-inspector" class="tab-panel active" role="tabpanel">
+      <div class="inspector-layout">
+        <!-- Left Control Sidebar -->
+        <aside class="sidebar-stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  1. Nạp ảnh biển báo
+                </h2>
+                <p class="card-caption">Hỗ trợ JPG, PNG, WEBP hoặc chọn ảnh mẫu</p>
+              </div>
+            </div>
+
+            <label class="dropzone clickable" id="imageDropzone" for="imageFileInput">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--accent-primary);">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+              </svg>
+              <span class="dropzone-title">Kéo thả ảnh hoặc nhấn để chọn tệp</span>
+              <span class="dropzone-hint">Tự động chạy 6 bước xử lý ảnh + M4 ONNX</span>
+              <input id="imageFileInput" type="file" accept="image/*" hidden />
+            </label>
+
+            <div style="margin-top: var(--space-4);">
+              <p class="card-caption" style="margin-bottom: var(--space-2); font-weight: 600;">Bộ ảnh mẫu theo kịch bản (1-Click Demo):</p>
+              <div class="sample-list" id="sampleListContainer">
+                <div class="loading-note">Đang tải danh sách ảnh mẫu...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive DIP Pipeline Switches (Lecture 01-04) -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                  2. Công tắc Tiền xử lý DIP
+                </h2>
+                <p class="card-caption">Bật/tắt trực tiếp từng bài giảng để quan sát thay đổi</p>
+              </div>
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span class="toggle-meta">
+                  <span class="toggle-label">Auto-Gamma (Lec 03)</span>
+                  <span class="toggle-sub">Chuẩn hóa phơi sáng ảnh tối / ngược sáng</span>
+                </span>
+                <input type="checkbox" id="optAutoGamma" checked />
+              </label>
+
+              <label class="toggle-row">
+                <span class="toggle-meta">
+                  <span class="toggle-label">CLAHE trên kênh L (LAB)</span>
+                  <span class="toggle-sub">Tăng tương phản cục bộ, giữ nguyên màu sắc</span>
+                </span>
+                <input type="checkbox" id="optClaheLab" checked />
+              </label>
+
+              <label class="toggle-row">
+                <span class="toggle-meta">
+                  <span class="toggle-label">Khử nhiễu Không gian</span>
+                  <span class="toggle-sub">Bilateral (giữ cạnh) / Median (muối tiêu)</span>
+                </span>
+                <input type="checkbox" id="optDenoise" checked />
+              </label>
+
+              <select id="optDenoiseMethod" class="select-field" aria-label="Thuật toán khử nhiễu">
+                <option value="bilateral">Bilateral Filter (d=5, bảo toàn cạnh)</option>
+                <option value="median">Median Filter (3x3, chống nhiễu muối tiêu)</option>
+              </select>
+
+              <label class="toggle-row">
+                <span class="toggle-meta">
+                  <span class="toggle-label">Homomorphic Filter (Lec 04)</span>
+                  <span class="toggle-sub">Lọc miền tần số giảm bóng râm không đều</span>
+                </span>
+                <input type="checkbox" id="optHomomorphic" />
+              </label>
+
+              <label class="toggle-row">
+                <span class="toggle-meta">
+                  <span class="toggle-label">FFT Blur-Guided Sharpen</span>
+                  <span class="toggle-sub">Tự động Unsharp Mask khi HF-Ratio thấp</span>
+                </span>
+                <input type="checkbox" id="optAdaptiveSharpen" checked />
+              </label>
+
+              <label class="toggle-row">
+                <span class="toggle-meta">
+                  <span class="toggle-label">Tự động cắt ROI (HSV+Morph)</span>
+                  <span class="toggle-sub">Bật khi nạp ảnh toàn cảnh đường phố</span>
+                </span>
+                <input type="checkbox" id="optRoiCrop" />
+              </label>
+            </div>
+
+            <button class="btn btn-primary" id="reRunAnalyzeBtn" type="button" style="width: 100%; margin-top: var(--space-4);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Phân tích lại với cấu hình DIP
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Results & 6-Step DIP Pipeline Inspector -->
+        <div class="main-stack">
+          <!-- Prediction & Baseline Comparison Card -->
+          <div class="card">
+            <div class="result-hero">
+              <div>
+                <span class="qcvn-badge" id="predGroupBadge" style="background: var(--qcvn-red-soft); color: var(--qcvn-red);">
+                  Đang chờ ảnh...
+                </span>
+                <h2 class="result-sign-title" id="predTitle">Chọn ảnh mẫu hoặc tải ảnh biển báo</h2>
+                <p class="result-law-desc" id="predDescription">
+                  Hệ thống sẽ hiển thị mã quy chuẩn QCVN 41:2019/BGTVT, giải thích ý nghĩa luật giao thông, độ tin cậy Top-3 và toàn bộ 6 ảnh trung gian xử lý ảnh.
+                </p>
+
+                <div class="kpi-strip">
+                  <div class="kpi-box">
+                    <div class="kpi-label">Độ tin cậy M4</div>
+                    <div class="kpi-value mono" id="kpiConfidence">--%</div>
+                  </div>
+                  <div class="kpi-box">
+                    <div class="kpi-label">Tốc độ M4 (DIP+ONNX)</div>
+                    <div class="kpi-value mono" id="kpiLatency">-- ms</div>
+                  </div>
+                  <div class="kpi-box">
+                    <div class="kpi-label">FFT HF-Ratio</div>
+                    <div class="kpi-value mono" id="kpiFftHf">--</div>
+                  </div>
+                  <div class="kpi-box">
+                    <div class="kpi-label">Tương phản RMS</div>
+                    <div class="kpi-value mono" id="kpiContrast">--</div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="card-title" style="margin-bottom: var(--space-3);">Top-3 Xác suất dự đoán (Proposed M4)</h3>
+                <div class="prob-list" id="top3ProbList">
+                  <div class="loading-note">Chưa có kết quả dự đoán.</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
+              <h3 class="card-title" style="margin-bottom: var(--space-3);">Đối chiếu trực tiếp: Baseline Cổ điển &amp; CNN Gốc vs Phương pháp Đề xuất</h3>
+              <div class="compare-grid" id="baselineCompareGrid"></div>
+            </div>
+          </div>
+
+          <!-- 6-Step Visual Pipeline Grid (Rubric 1.5 Mandatory) -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  Thanh tra Chuỗi Ảnh Trung gian (Step-by-Step DIP Pipeline — Rubric 1.5)
+                </h2>
+                <p class="card-caption">Minh họa trực quan từ đầu vào, lọc miền không gian/tần số, phân đoạn HSV đến đặc trưng HOG &amp; Grad-CAM</p>
+              </div>
+              <span class="mono" id="dipDiagnosticSummary" style="font-size: var(--text-xs); color: var(--text-muted);"></span>
+            </div>
+
+            <div class="steps-grid" id="intermediateStepsGrid">
+              <div class="loading-note">Đang khởi tạo pipeline...</div>
+            </div>
+
+            <div class="hist-grid" id="histogramGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DASHCAM / MOTORCYCLE-CAR SIMULATOR ==================== -->
+    <section id="tab-dashcam" class="tab-panel" role="tabpanel">
+      <div class="dashcam-layout">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                Mô phỏng Camera Xe máy / Xe hơi (Dashcam &amp; Webcam ADAS HUD)
+              </h2>
+              <p class="card-caption">Phát hiện vùng biển báo HSV+Morphology → Adaptive DIP → Phân loại M4 ONNX → Temporal Voting 5 khung hình</p>
+            </div>
+          </div>
+
+          <div class="dashcam-toolbar">
+            <button class="btn btn-primary" id="btnLoadDemoVideo" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Chạy Video Hành trình Mẫu
+            </button>
+            <label class="btn btn-secondary clickable" for="dashcamVideoInput">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Nạp Video MP4
+              <input id="dashcamVideoInput" type="file" accept="video/*" hidden />
+            </label>
+            <button class="btn btn-secondary" id="btnStartWebcam" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              Bật Webcam Thực tế
+            </button>
+            <button class="btn btn-danger" id="btnStopDashcam" type="button" disabled>Dừng</button>
+            <button class="btn btn-secondary" id="btnInspectDashcamFrame" type="button" disabled>
+              Chụp &amp; Phân tích bước DIP
+            </button>
+          </div>
+
+          <div class="cockpit-stage">
+            <div class="hud-overlay-top">
+              <span class="hud-chip mono" id="hudFpsChip">FPS: -- | Latency: -- ms</span>
+              <span class="hud-chip mono" id="hudModeChip">MODE: CLASSICAL HSV+ROI + M4 ONNX</span>
+            </div>
+            <video id="dashcamVideo" playsinline muted loop crossorigin="anonymous"></video>
+            <canvas id="dashcamOverlayCanvas"></canvas>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); margin-top: var(--space-4);">
+            <div class="range-row">
+              <div style="display: flex; justify-content: space-between; font-size: var(--text-xs);">
+                <span>Ngưỡng độ tin cậy (Confidence)</span>
+                <span class="mono" id="dashcamConfValue">0.55</span>
+              </div>
+              <input type="range" id="dashcamConfSlider" min="0.30" max="0.90" step="0.05" value="0.55" />
+            </div>
+            <label class="toggle-row">
+              <span class="toggle-meta">
+                <span class="toggle-label">Cảnh báo giọng nói tiếng Việt</span>
+                <span class="toggle-sub">Đọc tên biển báo qua Web Speech API</span>
+              </span>
+              <input type="checkbox" id="optVoiceAlert" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Right ADAS Alert & Timeline Panel -->
+        <aside class="sidebar-stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Cảnh báo Biển báo Ổn định (Temporal Voting)</h3>
+                <p class="card-caption">Chỉ phát cảnh báo khi xác nhận qua nhiều khung hình liên tiếp</p>
+              </div>
+            </div>
+            <div class="alert-list" id="activeAlertsList">
+              <div class="loading-note">Chưa phát hiện biển báo trên khung hình.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Nhật ký Hành trình</h3>
+                <p class="card-caption">Lịch sử biển báo đã đi qua kèm thời điểm</p>
+              </div>
+              <button class="btn btn-secondary" id="btnClearHistory" type="button" style="min-height: 34px; padding: 0 10px; font-size: 12px;">Xóa</button>
+            </div>
+            <div class="history-log" id="dashcamHistoryLog">
+              <div class="loading-note">Chưa có sự kiện nào được ghi nhận.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STRESS TEST LAB & EXPERIMENT DASHBOARD ==================== -->
+    <section id="tab-lab" class="tab-panel" role="tabpanel">
+      <!-- Interactive Stress Test Sandbox -->
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Phòng thí nghiệm Độ bền vững (Stress Test Lab)</h2>
+              <p class="card-caption">Chủ động gây nhiễu/tối/mờ để kiểm chứng sức mạnh Adaptive DIP</p>
+            </div>
+          </div>
+
+          <div class="sidebar-stack" style="gap: var(--space-4);">
+            <div>
+              <label for="labSampleSelect" class="card-caption" style="display: block; margin-bottom: 6px; font-weight: 600;">Chọn ảnh biển báo kiểm thử</label>
+              <select id="labSampleSelect" class="select-field"></select>
+            </div>
+
+            <div>
+              <label for="labCorruptionSelect" class="card-caption" style="display: block; margin-bottom: 6px; font-weight: 600;">Kịch bản suy giảm (Rubric 2.5)</label>
+              <select id="labCorruptionSelect" class="select-field">
+                <option value="low_light">Thiếu sáng / Ban đêm (Gamma Shift)</option>
+                <option value="glare">Chói nắng / Ngược sáng (Overexposure)</option>
+                <option value="gaussian_noise">Nhiễu cảm biến Gaussian</option>
+                <option value="salt_pepper">Nhiễu xung Muối tiêu (Salt &amp; Pepper)</option>
+                <option value="motion_blur">Mờ chuyển động xe máy (Motion Blur)</option>
+                <option value="perspective_tilt">Góc chụp nghiêng / Phối cảnh</option>
+                <option value="low_resolution">Biển ở xa / Độ phân giải thấp</option>
+              </select>
+            </div>
+
+            <div class="range-row">
+              <div style="display: flex; justify-content: space-between; font-size: var(--text-xs);">
+                <span>Mức độ suy giảm (Severity)</span>
+                <span class="mono" id="labSeverityValue">1.5</span>
+              </div>
+              <input type="range" id="labSeveritySlider" min="0.0" max="2.5" step="0.25" value="1.5" />
+            </div>
+
+            <button class="btn btn-primary" id="btnRunStressTest" type="button" style="width: 100%;">
+              Chạy Kiểm thử Đối đầu (Baseline vs Proposed)
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Kết quả Khôi phục Ảnh &amp; Dự đoán trực tiếp</h2>
+              <p class="card-caption">Đo định lượng PSNR/SSIM và so sánh trực tiếp nhãn dự đoán</p>
+            </div>
+          </div>
+
+          <div class="stress-preview-grid" id="stressPreviewArea">
+            <div class="loading-note" style="grid-column: 1 / -1;">Nhấn "Chạy Kiểm thử Đối đầu" để xem kết quả thực tế.</div>
+          </div>
+          <div class="compare-grid" id="stressCompareGrid" style="margin-top: var(--space-4);"></div>
+        </div>
+      </div>
+
+      <!-- Quantitative Experiment Summary Tables (Live from artifacts/metrics/*.json) -->
+      <div class="card" style="margin-bottom: var(--space-6);">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Bảng Tổng hợp Thực nghiệm Định lượng (Rubric 2.2, 2.4, 2.5)</h2>
+            <p class="card-caption">Số liệu đo thực tế từ tập Test, tập Real-World Cross-Domain, 5 kịch bản Stress Test và tốc độ CPU</p>
+          </div>
+        </div>
+        <div class="data-table-wrap" id="modelBenchmarkTableWrap">
+          <div class="loading-note">Đang tải số liệu thực nghiệm...</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: var(--space-6);">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Bảng Thí nghiệm Ablation Study &amp; Benchmark Bộ lọc DIP (PSNR/SSIM)</h2>
+            <p class="card-caption">Chứng minh định lượng đóng góp của từng kỹ thuật xử lý ảnh trong hệ thống</p>
+          </div>
+        </div>
+        <div class="data-table-wrap" id="ablationTableWrap"></div>
+      </div>
+
+      <!-- 300-DPI Academic Report Figures Gallery -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Thư viện Biểu đồ Báo cáo 300 DPI (Sẵn sàng chèn vào Báo cáo IEEE — Rubric 3.3)</h2>
+            <p class="card-caption">Tự động xuất ra thư mục reports/figures/</p>
+          </div>
+        </div>
+        <div class="figures-grid" id="reportFiguresGallery">
+          <div class="loading-note">Đang tải thư viện biểu đồ...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/inspector.js"></script>
+  <script src="/static/js/dashcam.js"></script>
+  <script src="/static/js/lab.js"></script>
+</body>
+</html>

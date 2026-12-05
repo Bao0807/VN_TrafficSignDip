@@ -1,0 +1,181 @@
+{
+  "backbone": "mobilenet_v3_small",
+  "backbone_display": "MobileNetV3-Small",
+  "image_size": 96,
+  "num_classes": 52,
+  "has_independent_real_world": false,
+  "calibration_m4": {
+    "method": "post_hoc_temperature_scaling",
+    "temperature": 0.7351,
+    "nll_before": 0.0817,
+    "nll_after": 0.0523,
+    "ece_before_pct": 4.031,
+    "ece_after_pct": 0.385,
+    "mean_conf_before_pct": 95.37,
+    "mean_conf_after_pct": 99.22,
+    "val_samples": 1095
+  },
+  "models": {
+    "m1_hog_svm": {
+      "label": "M1: HOG+SVM (Classical)",
+      "test_accuracy": 97.62,
+      "test_macro_precision": 97.04,
+      "test_macro_recall": 94.08,
+      "test_macro_f1": 95.26,
+      "test_weighted_f1": 97.55,
+      "test_top3_accuracy": 99.12,
+      "test_ece_pct": 12.262,
+      "real_world_accuracy": 97.62,
+      "real_world_macro_f1": 95.26,
+      "stress_avg_f1": 61.0,
+      "latency_ms": 11.544,
+      "fps_cpu": 86.6
+    },
+    "m2_raw_cnn": {
+      "label": "M2: Raw CNN (No DIP)",
+      "test_accuracy": 93.84,
+      "test_macro_precision": 87.16,
+      "test_macro_recall": 85.99,
+      "test_macro_f1": 85.96,
+      "test_weighted_f1": 93.54,
+      "test_top3_accuracy": 99.38,
+      "test_ece_pct": 7.787,
+      "real_world_accuracy": 93.84,
+      "real_world_macro_f1": 85.96,
+      "stress_avg_f1": 47.62,
+      "latency_ms": 7.354,
+      "fps_cpu": 136.0
+    },
+    "m3_raw_signnet": {
+      "label": "M3: MobileNetV3-Small (No DIP/Aug)",
+      "test_accuracy": 98.68,
+      "test_macro_precision": 97.38,
+      "test_macro_recall": 96.54,
+      "test_macro_f1": 96.91,
+      "test_weighted_f1": 98.63,
+      "test_top3_accuracy": 99.82,
+      "test_ece_pct": 0.92,
+      "real_world_accuracy": 98.68,
+      "real_world_macro_f1": 96.91,
+      "stress_avg_f1": 68.06,
+      "latency_ms": 6.75,
+      "fps_cpu": 148.1
+    },
+    "m4_proposed": {
+      "label": "M4: Proposed (DIP+MV3+ONNX)",
+      "test_accuracy": 99.12,
+      "test_macro_precision": 99.02,
+      "test_macro_recall": 99.15,
+      "test_macro_f1": 99.03,
+      "test_weighted_f1": 99.12,
+      "test_top3_accuracy": 99.82,
+      "test_ece_pct": 0.43,
+      "real_world_accuracy": 99.12,
+      "real_world_macro_f1": 99.03,
+      "stress_avg_f1": 98.26,
+      "latency_ms": 3.248,
+      "fps_cpu": 307.9
+    }
+  },
+  "stress_curves": {
+    "m1_hog_svm": {
+      "clean": 95.26,
+      "low_light_s1": 81.3,
+      "low_light_s2": 50.28,
+      "gaussian_noise_s1": 61.5,
+      "gaussian_noise_s2": 14.94,
+      "salt_pepper_s1": 72.34,
+      "salt_pepper_s2": 38.31,
+      "motion_blur_s1": 65.85,
+      "motion_blur_s2": 40.43,
+      "low_resolution_s1": 94.36,
+      "low_resolution_s2": 90.66
+    },
+    "m2_raw_cnn": {
+      "clean": 85.96,
+      "low_light_s1": 30.02,
+      "low_light_s2": 15.08,
+      "gaussian_noise_s1": 75.97,
+      "gaussian_noise_s2": 38.0,
+      "salt_pepper_s1": 66.55,
+      "salt_pepper_s2": 33.74,
+      "motion_blur_s1": 53.84,
+      "motion_blur_s2": 40.57,
+      "low_resolution_s1": 72.16,
+      "low_resolution_s2": 50.3
+    },
+    "m3_raw_signnet": {
+      "clean": 96.91,
+      "low_light_s1": 86.59,
+      "low_light_s2": 58.49,
+      "gaussian_noise_s1": 78.12,
+      "gaussian_noise_s2": 29.86,
+      "salt_pepper_s1": 78.58,
+      "salt_pepper_s2": 45.34,
+      "motion_blur_s1": 72.98,
+      "motion_blur_s2": 52.9,
+      "low_resolution_s1": 93.39,
+      "low_resolution_s2": 84.34
+    },
+    "m4_proposed": {
+      "clean": 99.03,
+      "low_light_s1": 98.96,
+      "low_light_s2": 98.99,
+      "gaussian_noise_s1": 98.94,
+      "gaussian_noise_s2": 95.02,
+      "salt_pepper_s1": 99.21,
+      "salt_pepper_s2": 99.14,
+      "motion_blur_s1": 98.63,
+      "motion_blur_s2": 95.72,
+      "low_resolution_s1": 99.37,
+      "low_resolution_s2": 98.58
+    }
+  },
+  "ablation": [
+    {
+      "variant": "Full Proposed (M4: Adaptive DIP + SafeAug + MobileNetV3-Small)",
+      "clean_macro_f1": 99.03,
+      "clean_accuracy": 99.12,
+      "stress_macro_f1": 96.58
+    },
+    {
+      "variant": "(-) Bỏ CLAHE kênh L & Auto-Gamma",
+      "clean_macro_f1": 98.82,
+      "clean_accuracy": 98.77,
+      "stress_macro_f1": 84.07
+    },
+    {
+      "variant": "(-) Bỏ Khử nhiễu Bilateral/Median & FFT Sharpen",
+      "clean_macro_f1": 98.77,
+      "clean_accuracy": 98.77,
+      "stress_macro_f1": 94.59
+    },
+    {
+      "variant": "(-) Bỏ toàn bộ Adaptive DIP ở suy luận",
+      "clean_macro_f1": 98.85,
+      "clean_accuracy": 98.68,
+      "stress_macro_f1": 81.21
+    },
+    {
+      "variant": "(-) Bỏ DIP + SafeAug + ClassWeight (M3 Raw MobileNetV3-Small)",
+      "clean_macro_f1": 96.91,
+      "clean_accuracy": 98.68,
+      "stress_macro_f1": 47.08
+    },
+    {
+      "variant": "(-) Mạng CNN cơ bản không Attention (M2 Raw CNN)",
+      "clean_macro_f1": 85.96,
+      "clean_accuracy": 93.84,
+      "stress_macro_f1": 31.22
+    }
+  ],
+  "figures": [
+    "fig01_dataset_class_distribution.png",
+    "fig02_dip_preprocessing_before_after.png",
+    "fig03_model_comparison.png",
+    "fig04_confusion_matrix_proposed.png",
+    "fig05_robustness_stress_test.png",
+    "fig06_ablation_study.png",
+    "fig07_qualitative_gradcam.png"
+  ]
+}

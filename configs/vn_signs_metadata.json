@@ -1,0 +1,552 @@
+{
+  "standard": "QCVN 41:2019/BGTVT",
+  "version": "1.0",
+  "groups": {
+    "prohibition": {
+      "name_vi": "Biển báo cấm",
+      "name_en": "Prohibition Sign",
+      "color_hex": "#DC2626",
+      "shape": "circle_red_border"
+    },
+    "warning": {
+      "name_vi": "Biển báo nguy hiểm",
+      "name_en": "Warning Sign",
+      "color_hex": "#D97706",
+      "shape": "triangle_yellow_red"
+    },
+    "mandatory": {
+      "name_vi": "Biển báo hiệu lệnh",
+      "name_en": "Mandatory Sign",
+      "color_hex": "#0284C7",
+      "shape": "circle_blue"
+    },
+    "guidance": {
+      "name_vi": "Biển chỉ dẫn",
+      "name_en": "Guidance Sign",
+      "color_hex": "#1D4ED8",
+      "shape": "square_blue"
+    }
+  },
+  "classes": [
+    {
+      "id": 0,
+      "slug": "w_224_00",
+      "code": "W.224",
+      "name_vi": "Đường người đi bộ cắt ngang",
+      "name_en": "Pedestrian Crossing",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Báo trước sắp tới phần đường dành cho người đi bộ sang ngang."
+    },
+    {
+      "id": 1,
+      "slug": "w_205c_01",
+      "code": "W.205c",
+      "name_vi": "Đường giao nhau (ngã ba bên trái)",
+      "name_en": "T-Junction Left",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Báo trước sắp đến nơi giao nhau có nhánh rẽ bên trái."
+    },
+    {
+      "id": 2,
+      "slug": "p_102_02",
+      "code": "P.102",
+      "name_vi": "Cấm đi ngược chiều",
+      "name_en": "No Entry",
+      "group": "prohibition",
+      "is_directional": false,
+      "description": "Cấm các loại xe (cơ giới và thô sơ) đi vào theo chiều đặt biển."
+    },
+    {
+      "id": 3,
+      "slug": "r_302a_03",
+      "code": "R.302a",
+      "name_vi": "Hướng phải đi vòng chướng ngại vật sang phải",
+      "name_en": "Keep Right",
+      "group": "mandatory",
+      "is_directional": true,
+      "description": "Báo các loại xe phải đi vòng sang bên phải để tránh chướng ngại vật."
+    },
+    {
+      "id": 4,
+      "slug": "w_205a_04",
+      "code": "W.205a",
+      "name_vi": "Đường giao nhau cùng cấp",
+      "name_en": "Intersection Ahead",
+      "group": "warning",
+      "is_directional": false,
+      "description": "Báo trước sắp đến nơi giao nhau cùng mức của các tuyến đường cùng cấp."
+    },
+    {
+      "id": 5,
+      "slug": "w_207_05",
+      "code": "W.207",
+      "name_vi": "Giao nhau với đường không ưu tiên",
+      "name_en": "Side Road Ahead",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Báo trước sắp đến nơi giao nhau với đường không ưu tiên."
+    },
+    {
+      "id": 6,
+      "slug": "w_201a_06",
+      "code": "W.201a",
+      "name_vi": "Chỗ ngoặt nguy hiểm vòng bên trái",
+      "name_en": "Sharp Left Curve",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Báo trước sắp đến chỗ ngoặt nguy hiểm vòng sang bên trái."
+    },
+    {
+      "id": 7,
+      "slug": "p_123a_07",
+      "code": "P.123a",
+      "name_vi": "Cấm rẽ trái",
+      "name_en": "No Left Turn",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm các loại xe rẽ sang phía trái tại vị trí đường giao nhau."
+    },
+    {
+      "id": 8,
+      "slug": "i_434a_08",
+      "code": "I.434a",
+      "name_vi": "Bến xe buýt",
+      "name_en": "Bus Stop",
+      "group": "guidance",
+      "is_directional": true,
+      "description": "Chỉ dẫn vị trí dừng đỗ đón trả khách của xe buýt."
+    },
+    {
+      "id": 9,
+      "slug": "r_303_09",
+      "code": "R.303",
+      "name_vi": "Nơi giao nhau chạy theo vòng xuyến",
+      "name_en": "Roundabout",
+      "group": "mandatory",
+      "is_directional": true,
+      "description": "Báo cho các loại xe phải chạy vòng theo đảo an toàn ở nơi giao nhau."
+    },
+    {
+      "id": 10,
+      "slug": "p_130_10",
+      "code": "P.130",
+      "name_vi": "Cấm dừng xe và đỗ xe",
+      "name_en": "No Stopping and Parking",
+      "group": "prohibition",
+      "is_directional": false,
+      "description": "Báo nơi cấm dừng xe và đỗ xe đối với tất cả các loại xe cơ giới."
+    },
+    {
+      "id": 11,
+      "slug": "i_409_11",
+      "code": "I.409",
+      "name_vi": "Chỗ quay xe",
+      "name_en": "U-Turn Area",
+      "group": "guidance",
+      "is_directional": true,
+      "description": "Chỉ dẫn vị trí được phép quay đầu xe."
+    },
+    {
+      "id": 12,
+      "slug": "r_415a_12",
+      "code": "R.415a",
+      "name_vi": "Biển gộp làn đường theo phương tiện",
+      "name_en": "Lane Allocation",
+      "group": "mandatory",
+      "is_directional": true,
+      "description": "Quy định làn đường dành riêng cho từng loại phương tiện."
+    },
+    {
+      "id": 13,
+      "slug": "w_245a_13",
+      "code": "W.245a",
+      "name_vi": "Đi chậm",
+      "name_en": "Slow Down",
+      "group": "warning",
+      "is_directional": false,
+      "description": "Nhắc nhở người lái xe giảm tốc độ, chú ý quan sát phía trước."
+    },
+    {
+      "id": 14,
+      "slug": "p_106a_xe_tai_14",
+      "code": "P.106a",
+      "name_vi": "Cấm xe ô tô tải",
+      "name_en": "No Trucks",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm các loại xe ô tô tải đi vào đoạn đường đặt biển."
+    },
+    {
+      "id": 15,
+      "slug": "w_203c_15",
+      "code": "W.203c",
+      "name_vi": "Đường bị thu hẹp về phía phải",
+      "name_en": "Road Narrows Right",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Báo trước sắp đến đoạn đường bị thu hẹp đột ngột về phía bên phải."
+    },
+    {
+      "id": 16,
+      "slug": "p_117_16",
+      "code": "P.117",
+      "name_vi": "Hạn chế chiều cao",
+      "name_en": "Height Limit",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm các xe có chiều cao vượt quá trị số ghi trên biển đi qua."
+    },
+    {
+      "id": 17,
+      "slug": "p_124a_17",
+      "code": "P.124a",
+      "name_vi": "Cấm quay đầu xe",
+      "name_en": "No U-Turn",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm các loại xe quay đầu theo kiểu chữ U."
+    },
+    {
+      "id": 18,
+      "slug": "p_107_18",
+      "code": "P.107",
+      "name_vi": "Cấm xe ô tô khách và ô tô tải",
+      "name_en": "No Buses and Trucks",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm xe ô tô chở khách và các loại xe ô tô tải đi qua."
+    },
+    {
+      "id": 19,
+      "slug": "p_124d_19",
+      "code": "P.124d",
+      "name_vi": "Cấm ô tô rẽ phải và quay đầu xe",
+      "name_en": "No Right Turn or U-Turn (Cars)",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm xe ô tô rẽ phải và quay đầu xe tại nút giao."
+    },
+    {
+      "id": 20,
+      "slug": "p_103a_20",
+      "code": "P.103a",
+      "name_vi": "Cấm xe ô tô",
+      "name_en": "No Motor Vehicles",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm tất cả các loại xe cơ giới đi qua."
+    },
+    {
+      "id": 21,
+      "slug": "w_203b_21",
+      "code": "W.203b",
+      "name_vi": "Đường bị thu hẹp về phía trái",
+      "name_en": "Đường bị thu hẹp về phía trái",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Biển báo giao thông Việt Nam: Đường bị thu hẹp về phía trái (W.203b, Kaggle VNTS)."
+    },
+    {
+      "id": 22,
+      "slug": "w_221b_22",
+      "code": "W.221b",
+      "name_vi": "Đường có gờ giảm tốc",
+      "name_en": "Speed Bump Ahead",
+      "group": "warning",
+      "is_directional": false,
+      "description": "Báo trước sắp đến đoạn đường có gờ giảm tốc."
+    },
+    {
+      "id": 23,
+      "slug": "p_111_23",
+      "code": "P.111",
+      "name_vi": "Cấm xe gắn máy",
+      "name_en": "No Mopeds",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm xe gắn máy đi vào đoạn đường đặt biển."
+    },
+    {
+      "id": 24,
+      "slug": "p_129_24",
+      "code": "P.129",
+      "name_vi": "Kiểm tra (Trạm kiểm tra)",
+      "name_en": "Inspection Checkpoint",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Báo nơi đặt trạm kiểm tra phương tiện."
+    },
+    {
+      "id": 25,
+      "slug": "s_505a_xe_may_25",
+      "code": "S.505a-XM",
+      "name_vi": "Biển phụ: Áp dụng cho xe máy",
+      "name_en": "Sub-sign: Motorcycles",
+      "group": "guidance",
+      "is_directional": true,
+      "description": "Biển phụ chỉ hiệu lực áp dụng cho xe máy."
+    },
+    {
+      "id": 26,
+      "slug": "w_246a_26",
+      "code": "W.246a",
+      "name_vi": "Chú ý chướng ngại vật (vòng tránh 2 bên)",
+      "name_en": "Obstacle Ahead",
+      "group": "warning",
+      "is_directional": false,
+      "description": "Báo trước có chướng ngại vật cần vòng tránh hai bên."
+    },
+    {
+      "id": 27,
+      "slug": "w_225_27",
+      "code": "W.225",
+      "name_vi": "Trẻ em",
+      "name_en": "Children Crossing",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Báo trước gần đến đoạn đường thường có trẻ em đi ngang qua."
+    },
+    {
+      "id": 28,
+      "slug": "s_505a_xe_tai_va_cong_28",
+      "code": "S.505a-XTC",
+      "name_vi": "Biển phụ: Xe tải và xe container",
+      "name_en": "Sub-sign: Trucks & Containers",
+      "group": "guidance",
+      "is_directional": true,
+      "description": "Biển phụ chỉ hiệu lực áp dụng cho xe tải và container."
+    },
+    {
+      "id": 29,
+      "slug": "p_104_29",
+      "code": "P.104",
+      "name_vi": "Cấm xe mô tô",
+      "name_en": "No Motorcycles",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm các loại xe mô tô đi qua."
+    },
+    {
+      "id": 30,
+      "slug": "s_505a_xe_tai_30",
+      "code": "S.505a-XT",
+      "name_vi": "Biển phụ: Áp dụng cho xe tải",
+      "name_en": "Sub-sign: Trucks",
+      "group": "guidance",
+      "is_directional": true,
+      "description": "Biển phụ chỉ hiệu lực áp dụng cho xe tải."
+    },
+    {
+      "id": 31,
+      "slug": "camera_31",
+      "code": "CAM",
+      "name_vi": "Khu vực có camera giám sát giao thông",
+      "name_en": "Traffic Camera Zone",
+      "group": "guidance",
+      "is_directional": true,
+      "description": "Thông báo tuyến đường có lắp đặt camera giám sát giao thông."
+    },
+    {
+      "id": 32,
+      "slug": "p_123b_32",
+      "code": "P.123b",
+      "name_vi": "Cấm rẽ phải",
+      "name_en": "No Right Turn",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm các loại xe rẽ sang phía phải tại vị trí đường giao nhau."
+    },
+    {
+      "id": 33,
+      "slug": "w_202b_33",
+      "code": "W.202b",
+      "name_vi": "Nhiều chỗ ngoặt nguy hiểm liên tiếp (phải)",
+      "name_en": "Double Curve Right",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Báo trước nhiều chỗ ngoặt nguy hiểm liên tiếp, chỗ đầu tiên vòng phải."
+    },
+    {
+      "id": 34,
+      "slug": "b_8a_34",
+      "code": "B.8a",
+      "name_vi": "Biển chỉ dẫn / Lối đi quy định",
+      "name_en": "Designated Way B.8a",
+      "group": "guidance",
+      "is_directional": true,
+      "description": "Biển báo chỉ dẫn hướng/lối đi quy định trên tuyến đường."
+    },
+    {
+      "id": 35,
+      "slug": "p_137_35",
+      "code": "P.137",
+      "name_vi": "Cấm rẽ trái và rẽ phải",
+      "name_en": "No Left or Right Turn",
+      "group": "prohibition",
+      "is_directional": false,
+      "description": "Cấm các loại xe rẽ trái và rẽ phải tại nút giao."
+    },
+    {
+      "id": 36,
+      "slug": "p_139_36",
+      "code": "P.139",
+      "name_vi": "Biển báo cấm (P.139)",
+      "name_en": "Prohibition Sign P.139",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Biển báo cấm theo quy chuẩn giao thông đường bộ."
+    },
+    {
+      "id": 37,
+      "slug": "w_205b_37",
+      "code": "W.205b",
+      "name_vi": "Đường giao nhau (ngã ba bên phải)",
+      "name_en": "T-Junction Right",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Báo trước sắp đến nơi giao nhau có nhánh rẽ bên phải."
+    },
+    {
+      "id": 38,
+      "slug": "p_127_50_38",
+      "code": "P.127-50",
+      "name_vi": "Tốc độ tối đa cho phép 50 km/h",
+      "name_en": "Speed Limit 50 km/h",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm tất cả các loại xe cơ giới chạy quá tốc độ 50 km/h."
+    },
+    {
+      "id": 39,
+      "slug": "p_127_60_39",
+      "code": "P.127-60",
+      "name_vi": "Tốc độ tối đa cho phép 60 km/h",
+      "name_en": "Speed Limit 60 km/h",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm tất cả các loại xe cơ giới chạy quá tốc độ 60 km/h."
+    },
+    {
+      "id": 40,
+      "slug": "p_127_80_40",
+      "code": "P.127-80",
+      "name_vi": "Tốc độ tối đa cho phép 80 km/h",
+      "name_en": "Speed Limit 80 km/h",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm tất cả các loại xe cơ giới chạy quá tốc độ 80 km/h."
+    },
+    {
+      "id": 41,
+      "slug": "p_127_40_41",
+      "code": "P.127-40",
+      "name_vi": "Tốc độ tối đa cho phép 40 km/h",
+      "name_en": "Speed Limit 40 km/h",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm tất cả các loại xe cơ giới chạy quá tốc độ 40 km/h."
+    },
+    {
+      "id": 42,
+      "slug": "r_301e_42",
+      "code": "R.301e",
+      "name_vi": "Hướng đi phải theo: Rẽ trái",
+      "name_en": "Turn Left Only",
+      "group": "mandatory",
+      "is_directional": true,
+      "description": "Các xe chỉ được phép rẽ trái tại khu vực sau biển."
+    },
+    {
+      "id": 43,
+      "slug": "w_239b_43",
+      "code": "W.239b",
+      "name_vi": "Đường dây điện cắt ngang phía trên",
+      "name_en": "Overhead Power Lines",
+      "group": "warning",
+      "is_directional": false,
+      "description": "Cảnh báo có đường dây điện cao thế bắc ngang phía trên đường."
+    },
+    {
+      "id": 44,
+      "slug": "w_233_44",
+      "code": "W.233",
+      "name_vi": "Nguy hiểm khác",
+      "name_en": "Nguy hiểm khác",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Biển báo giao thông Việt Nam: Nguy hiểm khác (W.233, Kaggle VNTS)."
+    },
+    {
+      "id": 45,
+      "slug": "i_407a_45",
+      "code": "I.407a",
+      "name_vi": "Đường một chiều",
+      "name_en": "One-Way Road",
+      "group": "guidance",
+      "is_directional": false,
+      "description": "Chỉ dẫn đoạn đường chỉ cho phép đi theo một chiều quy định."
+    },
+    {
+      "id": 46,
+      "slug": "p_131a_46",
+      "code": "P.131a",
+      "name_vi": "Cấm đỗ xe",
+      "name_en": "No Parking",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Báo nơi cấm đỗ xe cơ giới (vẫn được dừng tạm thời theo quy định)."
+    },
+    {
+      "id": 47,
+      "slug": "p_124b1_47",
+      "code": "P.124b1",
+      "name_vi": "Cấm ô tô quay đầu xe",
+      "name_en": "No U-Turn for Cars",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm các loại xe ô tô quay đầu xe theo kiểu chữ U."
+    },
+    {
+      "id": 48,
+      "slug": "w_210_48",
+      "code": "W.210",
+      "name_vi": "Giao nhau với đường sắt có rào chắn",
+      "name_en": "Railway Crossing (Gate)",
+      "group": "warning",
+      "is_directional": false,
+      "description": "Báo trước sắp đến chỗ giao nhau với đường sắt có rào chắn."
+    },
+    {
+      "id": 49,
+      "slug": "p_124c_49",
+      "code": "P.124c",
+      "name_vi": "Cấm rẽ trái và quay đầu xe",
+      "name_en": "No Left Turn or U-Turn",
+      "group": "prohibition",
+      "is_directional": true,
+      "description": "Cấm các loại xe rẽ trái đồng thời cấm quay đầu xe."
+    },
+    {
+      "id": 50,
+      "slug": "w_201b_50",
+      "code": "W.201b",
+      "name_vi": "Chỗ ngoặt nguy hiểm vòng bên phải",
+      "name_en": "Sharp Right Curve",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Báo trước sắp đến chỗ ngoặt nguy hiểm vòng sang bên phải."
+    },
+    {
+      "id": 51,
+      "slug": "w_246c_51",
+      "code": "W.246c",
+      "name_vi": "Chú ý chướng ngại vật – vòng tránh sang bên phải",
+      "name_en": "Chú ý chướng ngại vật – vòng tránh sang bên phải",
+      "group": "warning",
+      "is_directional": true,
+      "description": "Biển báo giao thông Việt Nam: Chú ý chướng ngại vật – vòng tránh sang bên phải (W.246c, Kaggle VNTS)."
+    }
+  ]
+}

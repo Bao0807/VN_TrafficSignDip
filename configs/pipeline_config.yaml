@@ -1,0 +1,85 @@
+project:
+  name: "VNTS-DIP Recognition & Dashcam Simulator"
+  seed: 42
+  image_size: 96
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  real_world_dir: "data/real_world"
+  samples_dir: "data/samples"
+  models_dir: "artifacts/models"
+  metrics_dir: "artifacts/metrics"
+  figures_dir: "reports/figures"
+  metadata_file: "configs/vn_signs_metadata.json"
+
+dataset:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  min_crop_size: 16
+  crop_padding_ratio: 0.08
+  synthetic_scenes_per_class: 28
+  real_world_samples_per_class: 6
+
+dip:
+  # Lecture 02-03: Spatial Domain Parameters
+  clahe_clip_limit: 2.5
+  clahe_tile_grid_size: [4, 4]
+  auto_gamma_target_mean: 128.0
+  bilateral_d: 5
+  bilateral_sigma_color: 45
+  bilateral_sigma_space: 45
+  median_ksize: 3
+  gaussian_ksize: 3
+  salt_pepper_auto_median_threshold: 0.012
+  unsharp_sigma: 1.0
+  unsharp_strength: 1.15
+  # Lecture 04: Frequency Domain Parameters (measured on standardized 128x128 grid)
+  fft_high_freq_radius_ratio: 0.18
+  fft_blur_threshold: 0.025
+  fft_blur_laplacian_threshold: 280.0
+  homomorphic_gamma_low: 0.45
+  homomorphic_gamma_high: 1.55
+  homomorphic_cutoff: 18.0
+  # Color & Morphology ROI Parameters
+  hsv_red_low_1: [0, 75, 55]
+  hsv_red_high_1: [11, 255, 255]
+  hsv_red_low_2: [168, 75, 55]
+  hsv_red_high_2: [180, 255, 255]
+  hsv_yellow_low: [16, 85, 70]
+  hsv_yellow_high: [36, 255, 255]
+  hsv_blue_low: [96, 85, 55]
+  hsv_blue_high: [132, 255, 255]
+  morph_kernel_size: 3
+  min_roi_area_ratio: 0.0025
+  max_roi_area_ratio: 0.95
+
+models:
+  hog_svm:
+    image_size: 64
+    orientations: 9
+    pixels_per_cell: [8, 8]
+    cells_per_block: [2, 2]
+    hsv_hist_bins: [12, 6]
+    svm_c: 8.0
+    svm_gamma: "scale"
+  deep:
+    batch_size: 32
+    epochs_raw_cnn: 18
+    epochs_pretrained_raw: 18
+    epochs_proposed: 32
+    learning_rate: 0.0012
+    learning_rate_pretrained: 0.0008
+    weight_decay: 0.0001
+    label_smoothing: 0.03
+    use_class_weights: true
+    class_weight_power: 0.35
+    class_weight_clip: [0.5, 4.0]
+
+dashcam:
+  default_detector: "classical_roi"
+  confidence_threshold: 0.55
+  temporal_window: 5
+  min_votes: 2
+  max_frame_width: 960

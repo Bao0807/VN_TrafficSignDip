@@ -1,0 +1,38 @@
+[
+  {
+    "filename": "sample_01_p_102_02.jpg",
+    "label": "Cấm đi ngược chiều (P.102) — Ảnh thật VNTS",
+    "expected_code": "P.102",
+    "condition": "real_world"
+  },
+  {
+    "filename": "sample_02_p_123a_07.jpg",
+    "label": "Cấm rẽ trái (P.123a) — Ảnh thật VNTS",
+    "expected_code": "P.123a",
+    "condition": "real_world"
+  },
+  {
+    "filename": "sample_03_p_127_50_38.jpg",
+    "label": "Tốc độ tối đa cho phép 50 km/h (P.127-50) — Ảnh thật VNTS",
+    "expected_code": "P.127-50",
+    "condition": "real_world"
+  },
+  {
+    "filename": "sample_04_w_224_00.jpg",
+    "label": "Đường người đi bộ cắt ngang (W.224) — Ảnh thật VNTS",
+    "expected_code": "W.224",
+    "condition": "real_world"
+  },
+  {
+    "filename": "sample_05_p_130_10.jpg",
+    "label": "Cấm dừng xe và đỗ xe (P.130) — Ảnh thật VNTS",
+    "expected_code": "P.130",
+    "condition": "real_world"
+  },
+  {
+    "filename": "sample_06_r_303_09.jpg",
+    "label": "Nơi giao nhau chạy theo vòng xuyến (R.303) — Ảnh thật VNTS",
+    "expected_code": "R.303",
+    "condition": "real_world"
+  }
+]

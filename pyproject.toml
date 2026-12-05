@@ -1,0 +1,10 @@
+[project]
+name = "vn-traffic-sign-dip"
+version = "1.0.0"
+description = "Vietnamese Traffic Sign Recognition & Dashcam Simulator using Hybrid Digital Image Processing and Deep Learning (QCVN 41:2019/BGTVT)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

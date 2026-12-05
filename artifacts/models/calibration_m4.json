@@ -1,0 +1,11 @@
+{
+  "method": "post_hoc_temperature_scaling",
+  "temperature": 0.7351,
+  "nll_before": 0.0817,
+  "nll_after": 0.0523,
+  "ece_before_pct": 4.031,
+  "ece_after_pct": 0.385,
+  "mean_conf_before_pct": 95.37,
+  "mean_conf_after_pct": 99.22,
+  "val_samples": 1095
+}

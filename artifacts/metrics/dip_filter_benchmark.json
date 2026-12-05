@@ -1,0 +1,78 @@
+{
+  "gaussian_sigma20": [
+    {
+      "method": "No Filter (Degraded)",
+      "mean_psnr_db": 22.16,
+      "mean_ssim": 0.6953,
+      "mean_contrast": 36.47
+    },
+    {
+      "method": "Gaussian Filter (3x3)",
+      "mean_psnr_db": 27.28,
+      "mean_ssim": 0.86,
+      "mean_contrast": 30.12
+    },
+    {
+      "method": "Median Filter (3x3)",
+      "mean_psnr_db": 26.14,
+      "mean_ssim": 0.8211,
+      "mean_contrast": 30.39
+    },
+    {
+      "method": "Bilateral Filter (d=5)",
+      "mean_psnr_db": 26.23,
+      "mean_ssim": 0.8254,
+      "mean_contrast": 33.99
+    },
+    {
+      "method": "Bilateral + LAB-CLAHE",
+      "mean_psnr_db": 17.64,
+      "mean_ssim": 0.5695,
+      "mean_contrast": 52.83
+    },
+    {
+      "method": "Homomorphic (Freq Domain)",
+      "mean_psnr_db": 15.24,
+      "mean_ssim": 0.4035,
+      "mean_contrast": 52.05
+    }
+  ],
+  "salt_pepper_4pct": [
+    {
+      "method": "No Filter (Degraded)",
+      "mean_psnr_db": 19.39,
+      "mean_ssim": 0.5817,
+      "mean_contrast": 42.7
+    },
+    {
+      "method": "Gaussian Filter (3x3)",
+      "mean_psnr_db": 25.46,
+      "mean_ssim": 0.7512,
+      "mean_contrast": 30.34
+    },
+    {
+      "method": "Median Filter (3x3)",
+      "mean_psnr_db": 30.22,
+      "mean_ssim": 0.9177,
+      "mean_contrast": 30.82
+    },
+    {
+      "method": "Bilateral Filter (d=5)",
+      "mean_psnr_db": 19.31,
+      "mean_ssim": 0.5551,
+      "mean_contrast": 41.93
+    },
+    {
+      "method": "Bilateral + LAB-CLAHE",
+      "mean_psnr_db": 16.55,
+      "mean_ssim": 0.5533,
+      "mean_contrast": 54.25
+    },
+    {
+      "method": "Homomorphic (Freq Domain)",
+      "mean_psnr_db": 15.05,
+      "mean_ssim": 0.3709,
+      "mean_contrast": 37.38
+    }
+  ]
+}

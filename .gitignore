@@ -1,0 +1,54 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets, Credentials & Local Dev Tools
+.env
+.env.*
+kaggle.json
+access_token
+*.pem
+*.key
+.vscode/
+.idea/
+.cursor/
+.gemini/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Temporary Archives & Logs
+*.zip
+*.tar.gz
+*.log
+tmp/
+temp/
+
+# Private Defense Notes & Report Drafts (keep reports/figures/ for Web Demo)
+reports/*.md
+
+# Raw / Intermediate Training Datasets (download from Kaggle VNTS via README)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/eda_summary.json
+data/real_world/
+
+# Heavy / Optional Model Artifacts (keep core ~13MB Web Demo weights tracked)
+artifacts/models/*.joblib
+artifacts/models/baseline_m3_raw_signnet.pt
+artifacts/models/*.onnx.data
+artifacts/models/yolov8*.pt
+!artifacts/models/.gitkeep
+!artifacts/models/proposed_m4.onnx
+!artifacts/models/proposed_m4.pt
+!artifacts/models/baseline_m2_raw_cnn.pt
+!artifacts/models/calibration_m4.json
